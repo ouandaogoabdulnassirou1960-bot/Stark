@@ -1,11 +1,20 @@
-# STARK — sauvegarde partielle depuis Vercel
+# STARK — site web
 
-Cette sauvegarde contient les fichiers complets récupérés du déploiement Vercel consulté :
-- `src/manifest.webmanifest`
-- `src/sw.js`
+Site web responsive STARK, repris à partir de l'interface et des contenus du projet Floot.
 
-Les fichiers `src/index.html` et `src/api/chat.js` sont bien présents dans le déploiement Vercel, mais leur contenu n'a pas pu être extrait intégralement par l'outil de récupération. Ils ne sont donc pas copiés ici pour éviter de sauvegarder du code tronqué.
+## Contenu
+- Accueil responsive pour ordinateur et téléphone
+- Catalogue de 8 cours et vues de leçons
+- Interface de chat STARK
+- Espace profil et progression locale
+- Manifest et service worker pour préparer l'installation comme site web
+- Route serveur `/api/chat` qui garde la clé OpenAI côté serveur
 
-Le fichier d'icône PNG est également présent dans le déploiement, mais n'a pas été importé dans ce dépôt.
+## Déploiement
+Hébergement : Vercel. Le dépôt GitHub contient les sources du site.
 
-**Statut : sauvegarde partielle, non prête à redéployer.** Le site Vercel existant n'a pas été modifié.
+## Activer le chat IA
+Dans Vercel → Settings → Environment Variables, définir `OPENAI_API_KEY` pour Production, puis redéployer. Ne jamais mettre cette clé dans le navigateur ou dans GitHub.
+
+## Connexion
+Le bouton de connexion est actuellement un emplacement d'interface. La connexion Google de Floot n'est pas automatiquement portable vers Vercel : elle doit être configurée séparément avec un fournisseur OAuth et ses URL de rappel.

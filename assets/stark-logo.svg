@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650" role="img" aria-labelledby="title">
+  <title id="title">STARK</title>
+  <rect width="600" height="650" fill="#fff"/>
+  <g fill="none" stroke="#000" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M252 34 L150 160 L262 184 Z"/>
+    <path d="M347 63 L470 126 L347 185 Z"/>
+    <path d="M500 203 L392 245 L532 302 Z"/>
+    <path d="M425 326 L344 474 L500 424 Z"/>
+    <path d="M270 375 L138 387 L250 500 Z"/>
+    <path d="M72 214 L34 346 L171 332 Z"/>
+  </g>
+  <text x="300" y="590" text-anchor="middle" fill="#000" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="900" letter-spacing="2">STARK</text>
+</svg>

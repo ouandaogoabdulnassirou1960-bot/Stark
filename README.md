@@ -1,20 +1,21 @@
-# STARK — site web
+# STARK
 
-Site web responsive STARK, repris à partir de l'interface et des contenus du projet Floot.
+STARK est une plateforme web en évolution. Le dépôt conserve les fonctionnalités existantes et ajoute progressivement une recherche Internet.
 
-## Contenu
-- Accueil responsive pour ordinateur et téléphone
-- Catalogue de 8 cours et vues de leçons
-- Interface de chat STARK
-- Espace profil et progression locale
-- Manifest et service worker pour préparer l'installation comme site web
-- Route serveur `/api/chat` qui garde la clé OpenAI côté serveur
+## Recherche Internet (Python)
+
+- Endpoint : `GET /api/search?q=ta+recherche`
+- Runtime : fonction Python native de Vercel dans `api/search.py`.
+- Aucun compte OpenAI ni clé API n'est requis pour cette recherche.
+- Le service transmet la requête au moteur externe DuckDuckGo et renvoie les titres, liens et extraits disponibles.
+- Le moteur externe peut limiter ou bloquer les requêtes automatisées ; dans ce cas STARK affiche une erreur temporaire. Cette première version est un prototype à tester après déploiement, pas un index de recherche propriétaire comparable à Google.
 
 ## Déploiement
-Hébergement : Vercel. Le dépôt GitHub contient les sources du site.
 
-## Activer le chat IA
-Dans Vercel → Settings → Environment Variables, définir `OPENAI_API_KEY` pour Production, puis redéployer. Ne jamais mettre cette clé dans le navigateur ou dans GitHub.
+Le projet est hébergé sur Vercel. Les modifications sont d'abord réalisées sur la branche de développement `feature/google-platform-foundation`.
 
-## Connexion
-Le bouton de connexion est actuellement un emplacement d'interface. La connexion Google de Floot n'est pas automatiquement portable vers Vercel : elle doit être configurée séparément avec un fournisseur OAuth et ses URL de rappel.
+## Sécurité
+
+- Ne place jamais de clé API, mot de passe ou jeton dans le code public.
+- La recherche de cette version n'utilise pas de clé API.
+- Les données financières historiques enregistrées dans le navigateur ne sont pas migrées ni supprimées par ces changements.

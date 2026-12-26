@@ -35,7 +35,7 @@
 </div>
 <script>
 const $=id=>document.getElementById(id);
-function search(){const q=$('query').value.trim();if(!q)return;const isUrl=/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}([/?#].*)?$/i.test(q);const url=isUrl?(q.startsWith('http')?q:'https://'+q):'https://www.google.com/search?q='+encodeURIComponent(q);window.open(url,'_blank','noopener');}
+function search(){const q=$('query').value.trim();if(!q)return;const isUrl=q.includes('.')&&!q.includes(' ');const url=isUrl?(q.startsWith('http')?q:'https://'+q):'https://www.google.com/search?q='+encodeURIComponent(q);window.open(url,'_blank','noopener');}
 $('searchForm').addEventListener('submit',e=>{e.preventDefault();search()});
 $('clear').onclick=()=>{$('query').value='';$('query').focus()};
 function toggleAI(open){$('aiPanel').classList.toggle('open',open);if(open){$('chatInput').focus();$('aiPanel').scrollIntoView({behavior:'smooth',block:'nearest'})}}

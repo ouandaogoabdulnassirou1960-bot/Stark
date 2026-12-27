@@ -1,4 +1,4 @@
-# STARK — site web
+# STARK
 
 Site web responsive STARK, repris à partir de l'interface et des contenus du projet Floot.
 

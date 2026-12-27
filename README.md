@@ -1,20 +1,21 @@
 # STARK
 
-Site web responsive STARK, repris à partir de l'interface et des contenus du projet Floot.
+STARK est une application de gestion au nom unique : **STARK**.
 
-## Contenu
-- Accueil responsive pour ordinateur et téléphone
-- Catalogue de 8 cours et vues de leçons
-- Interface de chat STARK
-- Espace profil et progression locale
-- Manifest et service worker pour préparer l'installation comme site web
-- Route serveur `/api/chat` qui garde la clé OpenAI côté serveur
+## Modules
+- Accueil et vue d'ensemble
+- Tâches et projets
+- Clients
+- Ventes et stocks
+- Équipe
+- Documents
+- Rapports et paramètres
+
+## Application web
+Interface responsive conçue pour ordinateur et Android. Les premières données saisies sont conservées localement dans le navigateur de l'appareil. L'export JSON permet de sauvegarder ces données.
 
 ## Déploiement
-Hébergement : Vercel. Le dépôt GitHub contient les sources du site.
+Le projet est relié à Vercel depuis ce dépôt GitHub. Les routes API existantes sont conservées ; les fonctions de recherche et d'assistant doivent être configurées séparément avec leurs variables d'environnement.
 
-## Activer le chat IA
-Dans Vercel → Settings → Environment Variables, définir `OPENAI_API_KEY` pour Production, puis redéployer. Ne jamais mettre cette clé dans le navigateur ou dans GitHub.
-
-## Connexion
-Le bouton de connexion est actuellement un emplacement d'interface. La connexion Google de Floot n'est pas automatiquement portable vers Vercel : elle doit être configurée séparément avec un fournisseur OAuth et ses URL de rappel.
+## À noter
+Cette version constitue une base fonctionnelle de gestion locale. La synchronisation entre plusieurs appareils, les comptes utilisateurs et les données partagées nécessitent encore un backend sécurisé.
